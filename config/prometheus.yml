@@ -1,0 +1,25 @@
+global:
+  scrape_interval: 15s # By default, scrape targets every 15 seconds.
+
+alerting:
+  alertmanagers:
+  - static_configs:
+    - targets:
+      - 'alertmanager:9093'
+
+rule_files:
+  - 'alert-rules.yml'
+
+scrape_configs:
+  - job_name: 'fastapi-service'
+    static_configs:
+      - targets: ['fastapi-service:8000']
+
+  - job_name: 'nodejs-service'
+    static_configs:
+      - targets: ['nodejs-service:8001']
+
+  - job_name: 'go-service'
+    static_configs:
+      - targets: ['go-service:8002']
+  
